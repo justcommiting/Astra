@@ -1,0 +1,57 @@
+# Astra Struct Methods Demo
+# Demonstrates structs with methods and method calls
+
+print("=== Astra Struct Methods Demo ===")
+print("")
+
+# Define a Rectangle struct with fields and methods
+struct Rectangle {
+    width: float
+    height: float
+
+    fn area(self) -> float {
+        return self.width * self.height
+    }
+
+    fn perimeter(self) -> float {
+        return 2.0 * (self.width + self.height)
+    }
+
+    fn scale(self, factor: float) -> float {
+        return self.area() * factor
+    }
+}
+
+print("Creating a Rectangle...")
+let rect = Rectangle(5.0, 3.0)
+
+print("  Width: " + str(rect.width))
+print("  Height: " + str(rect.height))
+print("  Area: " + str(rect.area()))
+print("  Perimeter: " + str(rect.perimeter()))
+print("  Scaled area (2x): " + str(rect.scale(2.0)))
+
+print("")
+print("=== Counter Class Demo ===")
+print("")
+
+# Define a Counter class with methods
+class Counter {
+    value: int
+
+    fn increment(self) -> int {
+        return self.value + 1
+    }
+
+    fn add(self, amount: int) -> int {
+        return self.value + amount
+    }
+}
+
+let counter = Counter(10)
+print("Initial value: " + str(counter.value))
+print("After increment: " + str(counter.increment()))
+print("After adding 5: " + str(counter.add(5)))
+
+print("")
+print("=== Struct Methods Demo Complete ===")

@@ -1,0 +1,62 @@
+# Astra Map/Dictionary Demo
+# Demonstrates the new dictionary/map data structure
+
+print("=== Astra Map Demo ===")
+print("")
+
+# Creating maps using map() and map_from()
+print("Creating maps:")
+let empty_map = map()
+print("Empty map: " + str(map_len(empty_map)) + " items")
+
+# Create a map with key-value pairs
+let person = map_from("name", "Alice", "age", 30, "city", "NYC")
+print("Person: " + str(person))
+
+# Accessing map values
+print("")
+print("Accessing map values:")
+print("  Name: " + map_get(person, "name"))
+print("  Age: " + str(map_get(person, "age")))
+
+# Safe access with default
+let job = map_get_or(person, "job", "Unknown")
+print("  Job (with default): " + job)
+
+# Modifying maps (immutable style - returns new map)
+print("")
+print("Modifying maps:")
+let updated_person = map_set(person, "job", "Engineer")
+print("  Updated person: " + str(updated_person))
+print("  Original unchanged: " + str(person))
+
+# Checking keys
+print("")
+print("Checking keys:")
+print("  Has 'name': " + str(map_has(person, "name")))
+print("  Has 'email': " + str(map_has(person, "email")))
+
+# Getting keys and values
+print("")
+print("Keys and values:")
+let keys = map_keys(person)
+print("  Keys: " + str(keys))
+let values = map_values(person)
+print("  Values: " + str(values))
+
+# Map operations
+print("")
+print("Map operations:")
+let map1 = map_from("a", 1, "b", 2)
+let map2 = map_from("b", 3, "c", 4)
+let merged = map_merge(map1, map2)
+print("  Map1: " + str(map1))
+print("  Map2: " + str(map2))
+print("  Merged: " + str(merged))
+
+# Remove key
+let smaller = map_remove(merged, "b")
+print("  After removing 'b': " + str(smaller))
+
+print("")
+print("=== Map Demo Complete ===")

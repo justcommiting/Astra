@@ -1,0 +1,66 @@
+# Game of Life full test using grid builtins
+
+fn count_neighbors(grid: dynamic, width: int, height: int, x: int, y: int) -> int {
+    var count = 0
+    var dy = -1
+    while dy <= 1 {
+        var dx = -1
+        while dx <= 1 {
+            if not (dx == 0 and dy == 0) {
+                let nx = x + dx
+                let ny = y + dy
+                if nx >= 0 and nx < width and ny >= 0 and ny < height {
+                    count = count + grid_get(grid, nx, ny)
+                }
+            }
+            dx = dx + 1
+        }
+        dy = dy + 1
+    }
+    return count
+}
+
+fn next_generation(grid: dynamic, width: int, height: int) {
+    let next = grid_new(width, height, 0)
+    var y = 0
+    while y < height {
+        var x = 0
+        while x < width {
+            let cell = grid_get(grid, x, y)
+            let neighbors = count_neighbors(grid, width, height, x, y)
+
+            if cell == 1 {
+                if neighbors == 2 or neighbors == 3 {
+                    grid_set(next, x, y, 1)
+                } else {
+                    grid_set(next, x, y, 0)
+                }
+            } else {
+                if neighbors == 3 {
+                    grid_set(next, x, y, 1)
+                } else {
+                    grid_set(next, x, y, 0)
+                }
+            }
+            x = x + 1
+        }
+        y = y + 1
+    }
+    return next
+}
+
+fn test() {
+    let width = 5
+    let height = 3
+    let grid = grid_new(width, height, 0)
+
+    # Blinker-like seed
+    grid_set(grid, 2, 0, 1)
+    grid_set(grid, 2, 1, 1)
+    grid_set(grid, 2, 2, 1)
+
+    let next = next_generation(grid, width, height)
+    print("Next gen cell at (2,1): " + str(grid_get(next, 2, 1)))
+}
+
+test()

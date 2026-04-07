@@ -1,0 +1,7 @@
+# Simple AOT compilation demo
+# This file demonstrates the AOT compilation feature
+# Note: AOT compilation works for simple programs. Complex features
+# like maps, arrays, and pattern matching require interpreter mode.
+
+print("Hello, Astra!")
+print("This program was compiled to a native executable!")

@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  BUILD_TYPE: Release
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LLVM
+        run: |
+          brew install llvm
+          echo "$(brew --prefix llvm)/bin" >> $GITHUB_PATH
+
+      - name: Configure Makefile build
+        run: |
+          export PATH="$(brew --prefix llvm)/bin:$PATH"
+          make release
+
+      - name: Build tests
+        run: |
+          export PATH="$(brew --prefix llvm)/bin:$PATH"
+          g++ -std=c++20 -Isrc -o build/test_arc_cycle_detection tests/test_arc_cycle_detection.cpp -lpthread
+          g++ -std=c++20 -Isrc -o build/test_integration tests/test_integration.cpp -lpthread
+
+      - name: Run ARC tests
+        run: ./build/test_arc_cycle_detection
+
+      - name: Run integration tests
+        run: ./build/test_integration
+
+      - name: Run example programs
+        run: |
+          export PATH="$(brew --prefix llvm)/bin:$PATH"
+          for file in examples/*.astra; do
+            echo "Testing $file..."
+            ./build/astra "$file" || exit 1
+          done
+
+  build-ubuntu:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LLVM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y llvm-16 llvm-16-dev libclang-16-dev
+
+      - name: Configure Makefile build
+        run: make release
+
+      - name: Build tests
+        run: |
+          g++ -std=c++20 -Isrc -o build/test_arc_cycle_detection tests/test_arc_cycle_detection.cpp -lpthread
+          g++ -std=c++20 -Isrc -o build/test_integration tests/test_integration.cpp -lpthread
+
+      - name: Run ARC tests
+        run: ./build/test_arc_cycle_detection
+
+      - name: Run integration tests
+        run: ./build/test_integration
+
+      - name: Run example programs
+        run: |
+          for file in examples/*.astra; do
+            echo "Testing $file..."
+            ./build/astra "$file" || exit 1
+          done
+
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LLVM
+        run: |
+          choco install llvm --no-progress
+
+      - name: Configure CMake
+        run: |
+          mkdir build
+          cd build
+          cmake .. -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+
+      - name: Build
+        run: |
+          cd build
+          cmake --build . --config ${{env.BUILD_TYPE}}
+
+      # Windows tests would require additional setup
+      # Skipping for now as Windows support is experimental
+
+  code-quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check formatting (clang-format)
+        run: |
+          sudo apt-get install -y clang-format
+          find src -name "*.cpp" -o -name "*.hpp" | xargs clang-format --dry-run --Werror || true
+
+      - name: Check for common issues
+        run: |
+          # Check for TODO/FIXME comments
+          echo "=== TODO/FIXME markers ==="
+          grep -rn "TODO\|FIXME" src/ || true

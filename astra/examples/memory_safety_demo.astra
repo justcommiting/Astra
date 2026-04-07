@@ -1,0 +1,57 @@
+# Memory Safety Demo: Demonstrating immutability in Astra
+# This example shows how let (immutable) and var (mutable) work with input
+# and demonstrates memory safety through mutability verification.
+
+print("=== Memory Safety with let and var ===")
+print("")
+
+# Demonstrate mutable variables (var) - can be reassigned
+var mutable_value = "initial"
+print("Initial value (var): " + mutable_value)
+mutable_value = "changed"
+print("After assignment (var): " + mutable_value)
+
+# Get input into a mutable variable
+var user_input = input("Enter a value (var): ")
+print("You entered: " + user_input)
+user_input = "modified"
+print("After modifying user input: " + user_input)
+
+print("")
+print("=== Immutable Variables ===")
+
+# Demonstrate immutable variables (let) - cannot be reassigned
+let immutable_value = "constant"
+print("Immutable value (let): " + immutable_value)
+
+# Uncomment the line below to see the error:
+# immutable_value = "trying to change"  # Error: Cannot assign to immutable variable
+
+# You can use let with input if you don't need to modify it
+let name = input("Enter your name (let): ")
+print("Hello, " + name + "!")
+
+# Trying to modify 'name' would cause an error:
+# name = "other"  # Error: Cannot assign to immutable variable
+
+print("")
+print("=== Loop Variables are Immutable ===")
+
+# Loop variables are immutable within the loop body
+for i in range(3) {
+    print("Loop iteration: " + str(i))
+    # i = 10  # This would cause an error - loop variables are immutable
+}
+
+print("")
+print("=== Function Parameters are Immutable ===")
+
+fn greet(name: string) {
+    print("Hello, " + name)
+    # name = "other"  # This would cause an error - parameters are immutable
+}
+
+greet("World")
+
+print("")
+print("Memory safety demonstration complete!")

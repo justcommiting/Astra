@@ -1,0 +1,70 @@
+// Mandelbrot Set Renderer in Astra
+// A complex fractal visualization program
+
+// Calculate iterations before escape for Mandelbrot
+fn mandelbrot(cx: float, cy: float, max_iter: int) -> int {
+    var re_z = 0.0
+    var im_z = 0.0
+    var iter = 0
+    while iter < max_iter {
+        let norm = re_z * re_z + im_z * im_z
+        if norm > 4.0 {
+            return iter
+        }
+        let new_re = re_z * re_z - im_z * im_z + cx
+        let new_im = 2.0 * re_z * im_z + cy
+        re_z = new_re
+        im_z = new_im
+        iter = iter + 1
+    }
+    return max_iter
+}
+
+// Map value from one range to another
+fn map_range(value: float, in_min: float, in_max: float, out_min: float, out_max: float) -> float {
+    return (value - in_min) * (out_max - out_min) / (in_max - in_min) + out_min
+}
+
+// Render Mandelbrot set to ASCII art
+fn render_mandelbrot(xmin: float, xmax: float, ymin: float, ymax: float, width: int, height: int, max_iter: int) {
+    var y = 0
+    while y < height {
+        var line = ""
+        var x = 0
+        while x < width {
+            let cx = map_range(x, 0.0, width, xmin, xmax)
+            let cy = map_range(y, 0.0, height, ymin, ymax)
+            let iter = mandelbrot(cx, cy, max_iter)
+            if iter >= max_iter {
+                line = line + " "
+            } elif iter > 50 {
+                line = line + "@"
+            } elif iter > 20 {
+                line = line + "#"
+            } elif iter > 10 {
+                line = line + "*"
+            } elif iter > 5 {
+                line = line + "+"
+            } elif iter > 2 {
+                line = line + "-"
+            } else {
+                line = line + "."
+            }
+            x = x + 1
+        }
+        print(line)
+        y = y + 1
+    }
+}
+
+// Main program
+print("=== Mandelbrot Set Fractal ===")
+print("")
+print("Rendering fractal...")
+print("")
+
+// Render the main Mandelbrot set
+render_mandelbrot(-2.5, 1.0, -1.2, 1.2, 60, 30, 100)
+
+print("")
+print("=== Rendering complete! ===")

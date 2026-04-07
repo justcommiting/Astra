@@ -1,0 +1,66 @@
+# Astra Generics Demo
+# Demonstrates generic type parameters in functions with compile-time type checking
+
+print("=== Astra Generics Demo ===")
+print("")
+
+# Generic identity function - type parameter T inferred from arguments
+fn identity<T>(x: T) -> T {
+    return x
+}
+
+print("Generic identity function:")
+print("  identity(42): " + str(identity(42)))
+print("  identity(hello): " + identity("hello"))
+print("  identity(true): " + str(identity(true)))
+
+# Generic pair function with multiple type parameters
+fn make_pair<A, B>(first: A, second: B) -> array {
+    return array(first, second)
+}
+
+print("")
+print("Generic pair function:")
+let pair1 = make_pair(1, "one")
+print("  make_pair(1, one): " + str(pair1))
+let pair2 = make_pair("name", 42)
+print("  make_pair(name, 42): " + str(pair2))
+
+# Generic swap function
+fn swap<T>(arr: array) -> array {
+    if array_len(arr) >= 2 {
+        let first = array_get(arr, 0)
+        let second = array_get(arr, 1)
+        return array(second, first)
+    }
+    return arr
+}
+
+print("")
+print("Generic swap function:")
+let items = [1, 2]
+print("  Original: " + str(items))
+print("  Swapped: " + str(swap(items)))
+
+# Integer default function (explicit boolean condition)
+fn default_value(x: int, default: int) -> int {
+    if x != 0 {
+        return x
+    }
+    return default
+}
+
+print("")
+print("Generic default function:")
+print("  default_value(5, 10): " + str(default_value(5, 10)))
+print("  default_value(0, 10): " + str(default_value(0, 10)))
+
+print("")
+print("Generics features:")
+print("  - Type parameters declared in angle brackets <T, U>")
+print("  - Type inference from argument types")
+print("  - Type parameters tracked through function body")
+print("  - Generic constraints support (planned)")
+
+print("")
+print("=== Generics Demo Complete ===")

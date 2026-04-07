@@ -1,0 +1,32 @@
+# Test game_of_life pattern - if/elif/else inside nested while
+
+fn test_pattern() {
+    var y = 0
+    while y < 2 {
+        var x = 0
+        while x < 2 {
+            let cell = 1
+            let neighbors = 3
+
+            if cell == 1 {
+                if neighbors < 2 {
+                    print("underpopulation")
+                } elif neighbors > 3 {
+                    print("overpopulation")
+                } else {
+                    print("survives")
+                }
+            } else {
+                if neighbors == 3 {
+                    print("birth")
+                } else {
+                    print("stays dead")
+                }
+            }
+            x = x + 1
+        }
+        y = y + 1
+    }
+}
+
+test_pattern()

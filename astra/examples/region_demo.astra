@@ -1,0 +1,46 @@
+# Region-based memory management demo
+# Allocations inside a region are automatically freed when the region ends
+
+print("Region memory management demo")
+
+var z = 0
+
+# Region block - all variables defined here are stack-allocated
+# and automatically freed when the region ends
+region {
+    let x = 100
+    let y = 200
+    
+    print("Inside region:")
+    print("  x = " + x)
+    print("  y = " + y)
+    print("  sum = " + (x + y))
+    
+    # Variables from outer scope can still be used
+    z = x + y
+}
+
+# x and y are now out of scope and their memory is freed
+# z was defined outside the region, so it's still valid
+
+print("After region:")
+print("  z = " + z)
+
+# Nested regions
+print("Nested region demo:")
+region {
+    let outer = 10
+    print("  outer region: outer = " + outer)
+    
+    region {
+        let inner = 20
+        print("  inner region: inner = " + inner)
+        print("  inner region: can access outer = " + outer)
+    }
+    # inner is freed here
+    
+    print("  back to outer region")
+}
+# outer is freed here
+
+print("Done!")

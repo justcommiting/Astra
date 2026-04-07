@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+*.vsix
+
+# IDE settings
+.vscode/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Test output
+.vscode-test/

@@ -1,0 +1,77 @@
+# Astra Pattern Matching Demo
+# Demonstrates the match expression for pattern matching
+
+print("=== Astra Pattern Matching Demo ===")
+print("")
+
+# Basic pattern matching with literals
+fn describe_number(n: int) -> string {
+    return match n {
+        0 => "zero",
+        1 => "one",
+        2 => "two",
+        _ => "many"
+    }
+}
+
+print("Basic pattern matching:")
+print("  describe_number(0): " + describe_number(0))
+print("  describe_number(1): " + describe_number(1))
+print("  describe_number(2): " + describe_number(2))
+print("  describe_number(42): " + describe_number(42))
+
+# Pattern matching with strings
+fn greet(name: string) -> string {
+    return match name {
+        "Alice" => "Hello, Alice! You're the admin.",
+        "Bob" => "Hi Bob! Welcome back.",
+        _ => "Hello, stranger!"
+    }
+}
+
+print("")
+print("String pattern matching:")
+print("  greet(Alice): " + greet("Alice"))
+print("  greet(Bob): " + greet("Bob"))
+print("  greet(Carol): " + greet("Carol"))
+
+# Pattern matching for fizzbuzz
+fn fizzbuzz(n: int) -> string {
+    let by3 = n % 3 == 0
+    let by5 = n % 5 == 0
+    
+    if by3 and by5 {
+        return "FizzBuzz"
+    }
+    if by3 {
+        return "Fizz"
+    }
+    if by5 {
+        return "Buzz"
+    }
+    return str(n)
+}
+
+print("")
+print("FizzBuzz with conditionals:")
+for i in range(1, 16) {
+    print("  " + str(i) + ": " + fizzbuzz(i))
+}
+
+# Pattern matching for type-based behavior
+fn type_description(x: int) -> string {
+    return match type(x) {
+        "int" => "It's an integer",
+        "float" => "It's a float",
+        "string" => "It's a string",
+        "bool" => "It's a boolean",
+        _ => "Unknown type"
+    }
+}
+
+print("")
+print("Type-based matching:")
+print("  type_description(42): " + type_description(42))
+
+print("")
+print("=== Pattern Matching Demo Complete ===")

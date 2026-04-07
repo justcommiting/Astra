@@ -1,0 +1,61 @@
+# Astra Array Literal Demo
+# Demonstrates array literals and index expressions
+
+print("=== Astra Array Literal Demo ===")
+print("")
+
+# Creating arrays with literal syntax
+print("Creating arrays:")
+let numbers = [1, 2, 3, 4, 5]
+print("  Numbers: " + str(numbers))
+
+let fruits = ["apple", "banana", "cherry"]
+print("  Fruits: " + str(fruits))
+
+let mixed = [1, "two", true, 3.14]
+print("  Mixed: " + str(mixed))
+
+# Nested arrays
+let matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print("  Matrix: " + str(matrix))
+
+# Accessing elements with index syntax
+print("")
+print("Accessing elements with []:")
+print("  numbers[0]: " + str(numbers[0]))
+print("  numbers[2]: " + str(numbers[2]))
+print("  fruits[1]: " + fruits[1])
+
+# Negative indices (from end)
+print("")
+print("Negative indices:")
+print("  numbers[-1]: " + str(numbers[-1]))
+print("  numbers[-2]: " + str(numbers[-2]))
+
+# String indexing
+print("")
+print("String indexing:")
+let word = "Hello"
+print("  word[0]: " + word[0])
+print("  word[-1]: " + word[-1])
+
+# Array operations
+print("")
+print("Array operations:")
+print("  Length: " + str(array_len(numbers)))
+print("  First: " + str(array_first(numbers)))
+print("  Last: " + str(array_last(numbers)))
+
+# Slicing
+let slice = array_slice(numbers, 1, 4)
+print("  Slice [1:4]: " + str(slice))
+
+# Iteration
+print("")
+print("Iteration:")
+for fruit in fruits {
+    print("  - " + fruit)
+}
+
+print("")
+print("=== Array Literal Demo Complete ===")

@@ -1,0 +1,13 @@
+# Debug demonstration program
+
+fn factorial(n: int) -> int {
+    if n <= 1 {
+        return 1
+    }
+    return n * factorial(n - 1)
+}
+
+let x = 5
+print("Computing factorial of " + str(x))
+let result = factorial(x)
+print("Result: " + str(result))

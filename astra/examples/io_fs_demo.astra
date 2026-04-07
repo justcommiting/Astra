@@ -1,0 +1,82 @@
+# I/O and Filesystem Demo
+# Demonstrates file I/O and filesystem operations in Astra
+
+print("I/O and Filesystem Demo")
+print("========================")
+
+# Get current directory
+print("\n1. Current directory:")
+print(current_dir())
+
+# Create a test file
+print("\n2. Writing to test.txt:")
+let success = write_file("test_astra.txt", "Hello from Astra!\nLine 2\nLine 3")
+if success {
+    print("File written successfully")
+} else {
+    print("Failed to write file")
+}
+
+# Check if file exists
+print("\n3. File exists:")
+print(file_exists("test_astra.txt"))
+
+# Read the file back
+print("\n4. Reading file contents:")
+let content = read_file("test_astra.txt")
+print(content)
+
+# Get file size
+print("\n5. File size:")
+print(str(file_size("test_astra.txt")) + " bytes")
+
+# Append to file
+print("\n6. Appending to file:")
+append_file("test_astra.txt", "Line 4 (appended)\n")
+print(read_file("test_astra.txt"))
+
+# Read as lines
+print("\n7. Reading as lines (array):")
+let lines = read_lines("test_astra.txt")
+print(lines)
+
+# Path operations
+print("\n8. Path operations:")
+let path = "/home/user/documents/file.txt"
+print("Path: " + path)
+print("Filename: " + get_filename(path))
+print("Extension: " + get_extension(path))
+print("Stem: " + get_stem(path))
+print("Parent: " + get_parent(path))
+
+# Join paths
+print("\n9. Joining paths:")
+print(join_path("/home", "user", "file.txt"))
+
+# Create directory
+print("\n10. Creating directory:")
+if create_dir("test_dir_astra") {
+    print("Directory created")
+}
+
+# List directory
+print("\n11. Listing current directory:")
+let files = list_dir(".")
+print(files)
+
+# Check is_file and is_dir
+print("\n12. Type checks:")
+print("test_astra.txt is file: " + str(is_file("test_astra.txt")))
+print("test_dir_astra is dir: " + str(is_dir("test_dir_astra")))
+
+# Copy file
+print("\n13. Copying file:")
+copy_file("test_astra.txt", "test_astra_copy.txt")
+print("Copy exists: " + str(file_exists("test_astra_copy.txt")))
+
+# Clean up - delete test files
+print("\n14. Cleanup:")
+delete_file("test_astra.txt")
+delete_file("test_astra_copy.txt")
+delete_dir("test_dir_astra")
+print("Test files deleted: " + str(not file_exists("test_astra.txt")))

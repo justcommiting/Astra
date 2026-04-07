@@ -1,0 +1,69 @@
+// benchmarks/file_io.astra
+// File I/O benchmark
+//
+// Measures: File read/write performance, string operations
+
+fn generate_test_data(size: int) -> string {
+    var data = ""
+    for i in 0..size {
+        data = data + to_string(i % 1000) + "\n"
+    }
+    return data
+}
+
+fn count_lines(content: string) -> int {
+    var count = 0
+    var i = 0
+    while i < len(content) {
+        if content[i] == "\n" {
+            count = count + 1
+        }
+        i = i + 1
+    }
+    return count
+}
+
+fn sum_numbers(content: string) -> int {
+    // Simplified - would need proper parsing in real impl
+    var sum = 0
+    // Placeholder for number extraction
+    return sum
+}
+
+// Benchmark setup
+let test_file = "benchmark_test.tmp"
+let data_size = 10000
+
+// Generate test data
+print("Generating " + to_string(data_size) + " lines of test data...")
+let test_data = generate_test_data(data_size)
+print("Generated " + to_string(len(test_data)) + " bytes")
+
+// Note: Actual file I/O would use:
+// write_file(test_file, test_data)
+// let content = read_file(test_file)
+// let lines = count_lines(content)
+
+print("\nFile I/O benchmark (simulated - file functions may not be available):")
+print("  Test file: " + test_file)
+print("  Data size: " + to_string(len(test_data)) + " bytes")
+print("  Line count: " + to_string(count_lines(test_data)))
+
+// String operations benchmark
+print("\nString operations:")
+var concat_result = ""
+for i in 0..100 {
+    concat_result = concat_result + test_data[0..100]
+}
+print("Concatenated " + to_string(len(concat_result)) + " bytes")
+
+// Substring operations
+print("\nSubstring extraction:")
+var substr_sum = 0
+for i in 0..100 {
+    let sub = test_data[i..i+10]
+    substr_sum = substr_sum + len(sub)
+}
+print("Extracted " + to_string(substr_sum) + " bytes total")
+
+print("\nFile I/O benchmark complete!")

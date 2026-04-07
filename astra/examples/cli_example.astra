@@ -1,0 +1,48 @@
+// cli_example.astra - Example demonstrating CLI argument parsing
+//
+// Usage:
+//   ./astra examples/cli_example.astra --help
+//   ./astra examples/cli_example.astra --name Alice
+//   ./astra examples/cli_example.astra --name Alice --verbose
+//   ./astra examples/cli_example.astra --name Bob --count 5
+//   ./astra examples/cli_example.astra input.txt output.txt --verbose
+
+// Get and parse command-line arguments
+let args = cli_args()
+let opts = parse_flags(args)
+
+// Check for help flag
+if has_opt(opts, "help") {
+    print("Usage: astra examples/cli_example.astra --name <NAME> [--count N] [--verbose]")
+    print("Options: --help, --name, --count, --verbose")
+    cli_exit(0)
+}
+
+// Get options with defaults
+let name = get_opt(opts, "name", "World")
+let verbose = get_opt(opts, "verbose", false)
+let count = get_opt(opts, "count", 1)
+
+// Print verbose info if enabled
+if has_opt(opts, "verbose") {
+    print("Verbose mode enabled")
+    print("Name: " + name)
+    print("Count: " + to_string(count))
+
+    // Show positional arguments
+    let positional = get_opt(opts, "_positional", [])
+    if len(positional) > 0 {
+        print("Positional arguments:")
+        for i in range(0, len(positional)) {
+            print("  [" + to_string(i) + "] " + positional[i])
+        }
+    }
+    print("---")
+}
+
+// Main program: greet multiple times
+var i = 0
+while i < count {
+    print("Hello, " + name + "!")
+    i = i + 1
+}

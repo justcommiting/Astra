@@ -1,0 +1,102 @@
+{
+  "Function Definition": {
+    "prefix": "fn",
+    "body": "fn ${1:name}(${2:args}) ${3:-> return_type} {\n    ${0}\n}",
+    "description": "Define a function"
+  },
+  "Let Declaration": {
+    "prefix": "let",
+    "body": "let ${1:name}${2: :type} = ${3:value}",
+    "description": "Immutable variable declaration"
+  },
+  "Var Declaration": {
+    "prefix": "var",
+    "body": "var ${1:name}${2: :type} = ${3:value}",
+    "description": "Mutable variable declaration"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": "if ${1:condition} {\n    ${0}\n}",
+    "description": "If statement"
+  },
+  "If-Else Statement": {
+    "prefix": "ife",
+    "body": "if ${1:condition} {\n    ${2}\n} else {\n    ${0}\n}",
+    "description": "If-else statement"
+  },
+  "If-Elif-Else Statement": {
+    "prefix": "ifelif",
+    "body": "if ${1:condition} {\n    ${2}\n} elif ${3:condition} {\n    ${4}\n} else {\n    ${0}\n}",
+    "description": "If-elif-else statement"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": "while ${1:condition} {\n    ${0}\n}",
+    "description": "While loop"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": "for ${1:i} in range(${2:start}, ${3:end}) {\n    ${0}\n}",
+    "description": "For loop with range"
+  },
+  "Struct Definition": {
+    "prefix": "struct",
+    "body": "struct ${1:Name} {\n    ${2:field}: ${3:type}\n    \n    fn ${4:method}(self${5:, args})${6: -> return_type} {\n        ${0}\n    }\n}",
+    "description": "Define a struct"
+  },
+  "Class Definition": {
+    "prefix": "class",
+    "body": "class ${1:Name}${2: :BaseClass} {\n    ${3:field}: ${4:type}\n    \n    fn ${5:method}(self${6:, args})${7: -> return_type} {\n        ${0}\n    }\n}",
+    "description": "Define a class"
+  },
+  "Trait Definition": {
+    "prefix": "trait",
+    "body": "trait ${1:TraitName} {\n    fn ${2:method}(self${3:, args})${4: -> return_type}\n}",
+    "description": "Define a trait"
+  },
+  "Impl Block": {
+    "prefix": "impl",
+    "body": "impl ${1:TraitName} for ${2:TypeName} {\n    fn ${3:method}(self${4:, args})${5: -> return_type} {\n        ${0}\n    }\n}",
+    "description": "Implement a trait for a type"
+  },
+  "Match Expression": {
+    "prefix": "match",
+    "body": "match ${1:value} {\n    ${2:pattern} => ${3:result},\n    _ => ${0:default}\n}",
+    "description": "Match expression"
+  },
+  "Print Statement": {
+    "prefix": "print",
+    "body": "print(${1:value})",
+    "description": "Print a value"
+  },
+  "Return Statement": {
+    "prefix": "return",
+    "body": "return ${1:value}",
+    "description": "Return from function"
+  },
+  "Async Function": {
+    "prefix": "async fn",
+    "body": "async fn ${1:name}(${2:args}) ${3:-> return_type} {\n    ${0}\n}",
+    "description": "Define an async function"
+  },
+  "Region Block": {
+    "prefix": "region",
+    "body": "region {\n    ${0}\n}",
+    "description": "Region block for stack allocation"
+  },
+  "Array Literal": {
+    "prefix": "array",
+    "body": "[${1:elements}]",
+    "description": "Array literal"
+  },
+  "Map Literal": {
+    "prefix": "map",
+    "body": "{${1:key}: ${2:value}}",
+    "description": "Map literal"
+  },
+  "Main Function": {
+    "prefix": "main",
+    "body": "fn main() {\n    ${0}\n}",
+    "description": "Main function template"
+  }
+}

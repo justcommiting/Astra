@@ -1,0 +1,44 @@
+# Astra Destructuring Patterns Demo
+# Demonstrates pattern matching with destructuring
+
+print("=== Astra Destructuring Patterns Demo ===")
+print("")
+
+# Basic pattern matching with variable binding
+fn describe_value(val: int) -> string {
+    return match val {
+        0 => "zero",
+        n if n > 0 => "positive",
+        _ => "negative"
+    }
+}
+
+print("Basic variable binding in patterns:")
+print("  describe_value(0): " + describe_value(0))
+print("  describe_value(5): " + describe_value(5))
+print("  describe_value(-3): " + describe_value(-3))
+
+print("")
+print("Array destructuring:")
+
+# Array destructuring with variable binding
+let point = [10, 20]
+let result = match point {
+    [0, 0] => "origin",
+    [x, 0] => "on x-axis",
+    [0, y] => "on y-axis",
+    [x, y] => "at (" + str(x) + ", " + str(y) + ")"
+}
+print("  Point " + str(point) + " is: " + result)
+
+let point2 = [0, 5]
+let result2 = match point2 {
+    [0, 0] => "origin",
+    [x, 0] => "on x-axis at " + str(x),
+    [0, y] => "on y-axis at " + str(y),
+    [x, y] => "at (" + str(x) + ", " + str(y) + ")"
+}
+print("  Point " + str(point2) + " is: " + result2)
+
+print("")
+print("=== Destructuring Patterns Demo Complete ===")

@@ -1,0 +1,215 @@
+// game_of_life.astra - Conway's Game of Life using Grid module
+//
+// Usage: ./astra run examples/game_of_life.astra
+
+// ============================================================================
+// Game of Life Implementation
+// ============================================================================
+
+/**
+ * Count live neighbors for a cell at (x, y).
+ */
+fn count_neighbors(grid: array, x: int, y: int, width: int, height: int) -> int {
+    var count = 0
+
+    // Check all 8 neighbors
+    for dy in -1..2 {
+        for dx in -1..2 {
+            if dx == 0 && dy == 0 {
+                continue  // Skip the cell itself
+            }
+
+            let nx = x + dx
+            let ny = y + dy
+
+            // Wrap around edges (toroidal grid)
+            let wx = (nx + width) % width
+            let wy = (ny + height) % height
+
+            if grid_get(grid, wx, wy) == 1 {
+                count = count + 1
+            }
+        }
+    }
+
+    return count
+}
+
+/**
+ * Compute the next generation of the Game of Life.
+ *
+ * Rules:
+ * 1. Any live cell with 2 or 3 live neighbors survives
+ * 2. Any dead cell with exactly 3 live neighbors becomes alive
+ * 3. All other cells die or stay dead
+ */
+fn next_generation(grid: array, width: int, height: int) -> array {
+    let new_grid = grid_new(width, height, 0)
+
+    for y in 0..height {
+        for x in 0..width {
+            let cell = grid_get(grid, x, y)
+            let neighbors = count_neighbors(grid, x, y, width, height)
+
+            if cell == 1 {
+                // Live cell survives with 2 or 3 neighbors
+                if neighbors == 2 || neighbors == 3 {
+                    grid_set(new_grid, x, y, 1)
+                }
+            } else {
+                // Dead cell becomes alive with exactly 3 neighbors
+                if neighbors == 3 {
+                    grid_set(new_grid, x, y, 1)
+                }
+            }
+        }
+    }
+
+    return new_grid
+}
+
+/**
+ * Print the grid to the console.
+ */
+fn print_grid(grid: array, width: int, height: int) {
+    for y in 0..height {
+        var row = ""
+        for x in 0..width {
+            if grid_get(grid, x, y) == 1 {
+                row = row + "#"
+            } else {
+                row = row + "."
+            }
+        }
+        print(row)
+    }
+}
+
+/**
+ * Initialize a glider pattern.
+ */
+fn setup_glider(grid: array) {
+    // Glider pattern
+    grid_set(grid, 1, 0, 1)
+    grid_set(grid, 2, 1, 1)
+    grid_set(grid, 0, 2, 1)
+    grid_set(grid, 1, 2, 1)
+    grid_set(grid, 2, 2, 1)
+}
+
+/**
+ * Initialize a blinker pattern (oscillator).
+ */
+fn setup_blinker(grid: array) {
+    grid_set(grid, 1, 0, 1)
+    grid_set(grid, 1, 1, 1)
+    grid_set(grid, 1, 2, 1)
+}
+
+/**
+ * Initialize a beacon pattern (oscillator).
+ */
+fn setup_beacon(grid: array) {
+    grid_set(grid, 0, 0, 1)
+    grid_set(grid, 1, 0, 1)
+    grid_set(grid, 0, 1, 1)
+    grid_set(grid, 3, 2, 1)
+    grid_set(grid, 2, 3, 1)
+    grid_set(grid, 3, 3, 1)
+}
+
+/**
+ * Initialize a random pattern using position-based pseudo-random.
+ */
+fn setup_random(grid: array, width: int, height: int) {
+    for y in 0..height {
+        for x in 0..width {
+            // Simple pseudo-random based on position
+            let val = (x * 7 + y * 13) % 3
+            if val == 0 {
+                grid_set(grid, x, y, 1)
+            }
+        }
+    }
+}
+
+// ============================================================================
+// Main Program
+// ============================================================================
+
+print("=== Conway's Game of Life ===")
+print("")
+
+// Create a 20x15 grid
+let width = 20
+let height = 15
+let grid = grid_new(width, height, 0)
+
+print("Grid size: " + to_string(width) + "x" + to_string(height))
+print("")
+
+// Demo 1: Glider
+print("=== Demo 1: Glider ===")
+setup_glider(grid)
+print("Initial state:")
+print_grid(grid, width, height)
+print("Live cells: " + to_string(grid_count(grid, 1)))
+
+// Run a few generations
+print("\nGeneration 1:")
+let grid2 = next_generation(grid, width, height)
+print_grid(grid2, width, height)
+
+print("\nGeneration 2:")
+let grid3 = next_generation(grid2, width, height)
+print_grid(grid3, width, height)
+
+print("\nGeneration 3:")
+let grid4 = next_generation(grid3, width, height)
+print_grid(grid4, width, height)
+
+// Demo 2: Blinker (oscillator)
+print("\n=== Demo 2: Blinker (Oscillator) ===")
+let blinker = grid_new(5, 5, 0)
+setup_blinker(blinker)
+print("Phase 1:")
+print_grid(blinker, 5, 5)
+
+print("\nPhase 2:")
+let b2 = next_generation(blinker, 5, 5)
+print_grid(b2, 5, 5)
+
+print("\nPhase 3 (back to original):")
+let b3 = next_generation(b2, 5, 5)
+print_grid(b3, 5, 5)
+
+// Demo 3: Beacon (oscillator)
+print("\n=== Demo 3: Beacon (Oscillator) ===")
+let beacon = grid_new(6, 6, 0)
+setup_beacon(beacon)
+print("Phase 1:")
+print_grid(beacon, 6, 6)
+
+print("\nPhase 2:")
+let b4 = next_generation(beacon, 6, 6)
+print_grid(b4, 6, 6)
+
+// Demo 4: Random pattern evolution
+print("\n=== Demo 4: Random Pattern ===")
+let random_grid = grid_new(15, 10, 0)
+setup_random(random_grid, 15, 10)
+
+print("Initial random state:")
+print_grid(random_grid, 15, 10)
+print("Live cells: " + to_string(grid_count(random_grid, 1)))
+
+// Run several generations
+var gen_grid = random_grid
+for gen in 1..6 {
+    gen_grid = next_generation(gen_grid, 15, 10)
+    print("\nGeneration " + to_string(gen) + ":")
+    print_grid(gen_grid, 15, 10)
+    print("Live cells: " + to_string(grid_count(gen_grid, 1)))
+}
+
+print("\nDone!")

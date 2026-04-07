@@ -1,0 +1,25 @@
+# Factorial implementation using recursion
+# Demonstrates functions, recursion, and conditionals with curly brace syntax
+
+print("Factorial Demo")
+print("==============")
+
+fn factorial(n: int) -> int {
+    if n <= 1 {
+        return 1
+    }
+    return n * factorial(n - 1)
+}
+
+# Calculate factorials from 0 to 10
+var i = 0
+while i <= 10 {
+    let result = factorial(i)
+    print(i + "! = " + result)
+    i = i + 1
+}
+
+print("")
+print("Special calculations:")
+print("5! + 3! = " + (factorial(5) + factorial(3)))
+print("10! / 9! = " + (factorial(10) / factorial(9)))

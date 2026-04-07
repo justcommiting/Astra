@@ -1,0 +1,96 @@
+# Simple Game of Life in Astra
+
+fn count_neighbors(grid: array, width: int, height: int, x: int, y: int) -> int {
+    var count = 0
+    var dy = -1
+    while dy <= 1 {
+        var dx = -1
+        while dx <= 1 {
+            if not (dx == 0 and dy == 0) {
+                let nx = x + dx
+                let ny = y + dy
+                if nx >= 0 and nx < width and ny >= 0 and ny < height {
+                    count = count + array_get(grid, ny * width + nx)
+                }
+            }
+            dx = dx + 1
+        }
+        dy = dy + 1
+    }
+    return count
+}
+
+fn render_grid(grid: array, width: int, height: int) {
+    var y = 0
+    while y < height {
+        var line = ""
+        var x = 0
+        while x < width {
+            if array_get(grid, y * width + x) == 1 {
+                line = line + "#"
+            } else {
+                line = line + "."
+            }
+            x = x + 1
+        }
+        print(line)
+        y = y + 1
+    }
+}
+
+fn next_gen(grid: array, width: int, height: int) {
+    var y = 0
+    while y < height {
+        var x = 0
+        while x < width {
+            let idx = y * width + x
+            let cell = array_get(grid, idx)
+            let neighbors = count_neighbors(grid, width, height, x, y)
+            if cell == 1 {
+                if neighbors < 2 or neighbors > 3 {
+                    array_set(grid, idx, 0)
+                }
+            } else {
+                if neighbors == 3 {
+                    array_set(grid, idx, 1)
+                }
+            }
+            x = x + 1
+        }
+        y = y + 1
+    }
+}
+
+# Main
+print("=== Game of Life ===")
+
+let w = 10
+let h = 8
+let size = w * h
+
+let grid = array()
+var i = 0
+while i < size {
+    array_push(grid, 0)
+    i = i + 1
+}
+
+# Add blinker
+array_set(grid, 35, 1)
+array_set(grid, 36, 1)
+array_set(grid, 37, 1)
+
+print("Generation 0:")
+render_grid(grid, w, h)
+print("")
+
+var gen = 1
+while gen <= 3 {
+    print("Generation " + gen + ":")
+    next_gen(grid, w, h)
+    render_grid(grid, w, h)
+    print("")
+    gen = gen + 1
+}
+
+print("Done!")

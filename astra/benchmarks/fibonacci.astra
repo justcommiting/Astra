@@ -1,0 +1,45 @@
+// benchmarks/fibonacci.astra
+// Fibonacci number calculation - recursive vs iterative
+//
+// Measures: Function calls, recursion, arithmetic
+
+// Recursive Fibonacci (slow, tests function call overhead)
+fn fib_recursive(n: int) -> int {
+    if n <= 1 {
+        return n
+    }
+    return fib_recursive(n - 1) + fib_recursive(n - 2)
+}
+
+// Iterative Fibonacci (fast)
+fn fib_iterative(n: int) -> int {
+    if n <= 1 {
+        return n
+    }
+    var a = 0
+    var b = 1
+    for i in 1..n {
+        let temp = a + b
+        a = b
+        b = temp
+    }
+    return b
+}
+
+// Benchmark recursive (small n due to exponential complexity)
+print("Fibonacci Recursive (n=20):")
+let start_rec = 0  // Would use timer in real impl
+let result_rec = fib_recursive(20)
+print("  fib(20) = " + to_string(result_rec))
+
+// Benchmark iterative (larger n)
+print("\nFibonacci Iterative (n=1000):")
+let result_iter = fib_iterative(1000)
+print("  fib(1000) = " + to_string(result_iter))
+
+// Compute many iterations to measure throughput
+var sum = 0
+for i in 0..100 {
+    sum = sum + fib_iterative(i)
+}
+print("Sum of fib(0)..fib(99): " + to_string(sum))

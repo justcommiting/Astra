@@ -1,0 +1,23 @@
+print("Running Fibonacci...")
+
+fn fib(n: int) -> int {
+    if n < 2 {
+        return n
+    }
+    return fib(n - 1) + fib(n - 2)
+}
+
+var total = 0
+var count = 10
+
+print("Computing first " + count + " Fibonacci numbers")
+
+var i = 0
+while i < count {
+    let value = fib(i)
+    print("fib(" + i + ") = " + value)
+    total = total + value
+    i = i + 1
+}
+
+print("Sum of first " + count + " Fibonacci numbers = " + total)

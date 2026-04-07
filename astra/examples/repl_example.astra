@@ -1,0 +1,68 @@
+// repl_example.astra - Example code for testing in the REPL
+//
+// Start the REPL with: ./astra repl
+// Then copy/paste these examples or type them interactively
+
+// Basic arithmetic
+print(1 + 2)
+print(10 * 5)
+print(100 / 4)
+
+// String operations
+print("Hello" + " " + "World")
+
+// Variables
+let x = 42
+let y = 10
+print(x + y)
+
+// Mutable variables
+var counter = 0
+counter = counter + 1
+counter = counter + 5
+print(counter)
+
+// Functions
+fn add(a: int, b: int) -> int {
+    return a + b
+}
+print(add(3, 4))
+
+fn greet(name: string) {
+    print("Hello, " + name + "!")
+}
+greet("Astra")
+
+// Recursive function
+fn factorial(n: int) -> int {
+    if n <= 1 {
+        return 1
+    }
+    return n * factorial(n - 1)
+}
+print(factorial(5))
+
+// Arrays
+let arr = [1, 2, 3, 4, 5]
+print(arr[0])
+print(len(arr))
+
+// Maps
+let person = {"name": "Alice", "age": 30}
+print(person["name"])
+
+// Control flow
+let nums = [1, 2, 3, 4, 5]
+for n in nums {
+    print(n * 2)
+}
+
+// Conditionals
+let score = 85
+if score >= 90 {
+    print("A")
+} else if score >= 80 {
+    print("B")
+} else {
+    print("C")
+}

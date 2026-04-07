@@ -1,0 +1,15 @@
+# Test nested while loops
+
+fn test_nested() {
+    var y = 0
+    while y < 3 {
+        var x = 0
+        while x < 3 {
+            print("x=" + str(x) + " y=" + str(y))
+            x = x + 1
+        }
+        y = y + 1
+    }
+}
+
+test_nested()

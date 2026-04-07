@@ -1,0 +1,39 @@
+# Astra Struct and Class Demo
+# Demonstrates user-defined types with fields and methods
+
+print("=== Astra Struct/Class Demo ===")
+print("")
+
+# Define a Point struct with fields only (simple case)
+struct Point {
+    x: float
+    y: float
+}
+
+print("Creating Point structs...")
+let p1 = Point(3.0, 4.0)
+let p2 = Point(1.0, 1.0)
+
+print("  p1.x = " + str(p1.x))
+print("  p1.y = " + str(p1.y))
+print("  p2.x = " + str(p2.x))
+print("  p2.y = " + str(p2.y))
+
+print("")
+print("=== Another Struct Demo ===")
+print("")
+
+struct Person {
+    name: string
+    age: int
+}
+
+let alice = Person("Alice", 30)
+let bob = Person("Bob", 25)
+
+print("People created:")
+print("  " + alice.name + " is " + str(alice.age) + " years old")
+print("  " + bob.name + " is " + str(bob.age) + " years old")
+
+print("")
+print("=== Struct/Class Demo Complete ===")

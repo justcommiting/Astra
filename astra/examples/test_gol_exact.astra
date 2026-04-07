@@ -1,0 +1,28 @@
+# Exact pattern from game_of_life that fails
+
+fn next_generation() {
+    var x = 0
+    while x < 10 {
+        let cell = 1
+        let neighbors = 2
+
+        if cell == 1 {
+            if neighbors < 2 {
+                print("under")
+            } elif neighbors > 3 {
+                print("over")
+            } else {
+                print("survives")
+            }
+        } else {
+            if neighbors == 3 {
+                print("birth")
+            } else {
+                print("dead")
+            }
+        }
+        x = x + 1
+    }
+}
+
+next_generation()

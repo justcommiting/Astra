@@ -1,0 +1,47 @@
+{
+  "name": "astra-language",
+  "displayName": "Astra Language Support",
+  "description": "Syntax highlighting and snippets for the Astra programming language",
+  "version": "0.1.0",
+  "publisher": "astra-lang",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "astra",
+        "aliases": ["Astra", "astra"],
+        "extensions": [".astra"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "astra",
+        "scopeName": "source.astra",
+        "path": "./syntaxes/astra.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "astra",
+        "path": "./snippets/astra-snippets.json"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/astra-lang/astra"
+  },
+  "keywords": [
+    "astra",
+    "programming language",
+    "memory safe",
+    "system programming"
+  ]
+}

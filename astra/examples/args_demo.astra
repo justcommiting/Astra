@@ -1,0 +1,50 @@
+# Command Line Arguments Demo
+# This example shows how to access command-line arguments passed to an Astra program.
+#
+# Run this with: ./astra examples/args_demo.astra arg1 arg2 arg3
+# Or: ./astra --interpret examples/args_demo.astra test.zip output_folder
+
+print("=== Astra Command Line Arguments Demo ===")
+print("")
+
+# Get the number of arguments
+let count = arg_count()
+print("Number of arguments: " + str(count))
+
+# Get all arguments as an array
+let all_args = args()
+print("All arguments: " + str(all_args))
+
+# Check if there are any arguments
+if count == 0 {
+    print("")
+    print("No arguments provided.")
+    print("Try running: ./astra examples/args_demo.astra file.txt output.txt")
+} else {
+    print("")
+    print("Arguments received:")
+    
+    # Iterate over arguments using index
+    for i in range(count) {
+        let current_arg = arg(i)
+        print("  arg[" + str(i) + "] = " + current_arg)
+    }
+}
+
+# Demonstrate a file extractor scenario
+print("")
+print("=== File Extractor Example ===")
+
+if count >= 1 {
+    let input_file = arg(0)
+    print("Input file would be: " + input_file)
+    
+    if count >= 2 {
+        let output_dir = arg(1)
+        print("Output directory would be: " + output_dir)
+    } else {
+        print("No output directory specified, would use current directory")
+    }
+} else {
+    print("Usage: ./extractor.astra <archive.zip> [output_dir]")
+}

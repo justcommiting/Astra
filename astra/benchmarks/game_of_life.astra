@@ -1,0 +1,68 @@
+// benchmarks/game_of_life.astra
+// Conway's Game of Life - CPU-intensive cellular automaton
+//
+// Measures: Grid operations, nested loops, conditional logic
+
+fn count_neighbors(grid: array, width: int, height: int, x: int, y: int) -> int {
+    var count = 0
+    for dy in -1..2 {
+        for dx in -1..2 {
+            if dx == 0 && dy == 0 {
+                continue
+            }
+            let nx = (x + dx + width) % width
+            let ny = (y + dy + height) % height
+            if grid_get(grid, nx, ny) == 1 {
+                count = count + 1
+            }
+        }
+    }
+    return count
+}
+
+fn next_generation(grid: array, width: int, height: int) -> array {
+    let new_grid = grid_new(width, height, 0)
+    for y in 0..height {
+        for x in 0..width {
+            let cell = grid_get(grid, x, y)
+            let neighbors = count_neighbors(grid, width, height, x, y)
+            if cell == 1 && (neighbors == 2 || neighbors == 3) {
+                grid_set(new_grid, x, y, 1)
+            } else if cell == 0 && neighbors == 3 {
+                grid_set(new_grid, x, y, 1)
+            }
+        }
+    }
+    return new_grid
+}
+
+fn setup_random(grid: array, width: int, height: int, seed: int) {
+    for y in 0..height {
+        for x in 0..width {
+            let val = (x * 7 + y * 13 + seed) % 5
+            if val == 0 {
+                grid_set(grid, x, y, 1)
+            }
+        }
+    }
+}
+
+fn count_live(grid: array) -> int {
+    return grid_count(grid, 1)
+}
+
+// Main benchmark
+let width = 50
+let height = 50
+let generations = 100
+
+let grid = grid_new(width, height, 0)
+setup_random(grid, width, height, 42)
+
+var current = grid
+for gen in 0..generations {
+    current = next_generation(current, width, height)
+}
+
+print("Game of Life: " + to_string(generations) + " generations on " + to_string(width) + "x" + to_string(height) + " grid")
+print("Final live cells: " + to_string(count_live(current)))

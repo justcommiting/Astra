@@ -1,0 +1,238 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Astra",
+  "scopeName": "source.astra",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#functions" },
+    { "include": "#operators" },
+    { "include": "#variables" },
+    { "include": "#constants" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.astra",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.line.number-sign.astra",
+          "match": "#.*$"
+        },
+        {
+          "name": "comment.block.astra",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.astra",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.astra",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.astra",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.astra",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.astra",
+          "match": "\\b\\d+\\.\\d+([eE][+-]?\\d+)?\\b"
+        },
+        {
+          "name": "constant.numeric.integer.hexadecimal.astra",
+          "match": "\\b0[xX][0-9a-fA-F]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.binary.astra",
+          "match": "\\b0[bB][01]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.octal.astra",
+          "match": "\\b0[oO][0-7]+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.astra",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.astra",
+          "match": "\\b(if|else|elif|while|for|in|break|continue|return|match|case)\\b"
+        },
+        {
+          "name": "keyword.declaration.astra",
+          "match": "\\b(let|var|fn|struct|class|trait|impl)\\b"
+        },
+        {
+          "name": "keyword.other.astra",
+          "match": "\\b(import|from|as|export|region|pub|priv|new|self)\\b"
+        },
+        {
+          "name": "keyword.async.astra",
+          "match": "\\b(async|await|spawn)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.astra",
+          "match": "\\b(and|or|not)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.primitive.astra",
+          "match": "\\b(int|float|bool|string|none|map|array)\\b"
+        },
+        {
+          "name": "entity.name.type.astra",
+          "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.definition.astra",
+          "match": "(?<=fn\\s+)[a-zA-Z_][a-zA-Z0-9_]*"
+        },
+        {
+          "name": "entity.name.function.call.astra",
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()"
+        },
+        {
+          "name": "support.function.builtin.astra",
+          "match": "\\b(print|str|len|range|type|input|abs|min|max|clamp|sin|cos|tan|asin|acos|atan|atan2|sinh|cosh|tanh|exp|log|log10|log2|pow|sqrt|floor|ceil|round|trunc|PI|E|deg_to_rad|rad_to_deg|upper|lower|trim|split|join|replace|contains|startswith|endswith|find|rfind|char_at|substr|reverse|capitalize|title|is_alpha|is_digit|is_alnum|is_space|count|array|array_push|array_pop|array_insert|array_remove|array_get|array_set|array_len|array_slice|array_find|array_contains|array_reverse|array_sort|array_filter|array_map|array_reduce|array_any|array_all|array_get_or|map|map_from|map_get|map_set|map_has|map_remove|map_keys|map_values|map_entries|map_len|map_empty|map_clear|map_merge|map_get_or|read_file|write_file|append_file|read_lines|file_exists|is_file|is_dir|file_size|delete_file|copy_file|rename_path|create_dir|list_dir|current_dir|join_path|get_filename|get_extension|get_parent|time|sleep|sleep_ms|timestamp|format_time|channel|channel_send|channel_recv|channel_try_recv|channel_close|message|unwrap|atomic_inc|atomic_dec|atomic_get|atomic_set|cas)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.astra",
+          "match": "(==|!=|<=|>=|<|>)"
+        },
+        {
+          "name": "keyword.operator.assignment.astra",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.astra",
+          "match": "(\\+|-|\\*|/|%)"
+        },
+        {
+          "name": "keyword.operator.logical.astra",
+          "match": "(&&|\\|\\|)"
+        },
+        {
+          "name": "keyword.operator.arrow.astra",
+          "match": "(->|=>)"
+        },
+        {
+          "name": "keyword.operator.pipe.astra",
+          "match": "\\|"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.parameter.astra",
+          "match": "(?<=fn\\s+[a-zA-Z_][a-zA-Z0-9_]*\\s*\\([^)]*?)\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*:"
+        },
+        {
+          "name": "variable.other.astra",
+          "match": "\\b[a-z_][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.true.astra",
+          "match": "\\btrue\\b"
+        },
+        {
+          "name": "constant.language.boolean.false.astra",
+          "match": "\\bfalse\\b"
+        },
+        {
+          "name": "constant.language.none.astra",
+          "match": "\\bnone\\b"
+        },
+        {
+          "name": "variable.language.self.astra",
+          "match": "\\bself\\b"
+        },
+        {
+          "name": "variable.other.wildcard.astra",
+          "match": "\\b_\\b"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "keyword.operator.range.astra",
+          "match": "\\.\\."
+        },
+        {
+          "name": "punctuation.bracket.round.astra",
+          "match": "[()]"
+        },
+        {
+          "name": "punctuation.bracket.square.astra",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.bracket.curly.astra",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.separator.comma.astra",
+          "match": ","
+        },
+        {
+          "name": "punctuation.separator.colon.astra",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.terminator.semicolon.astra",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.accessor.dot.astra",
+          "match": "\\."
+        }
+      ]
+    }
+  }
+}

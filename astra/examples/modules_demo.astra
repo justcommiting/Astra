@@ -1,0 +1,51 @@
+# Astra Modules and Imports Demo
+# Demonstrates the module system syntax and concepts
+
+print("=== Astra Modules and Imports Demo ===")
+print("")
+
+# The standard library modules are pre-imported and always available
+print("Built-in modules (always available):")
+print("  Math: sqrt(16) = " + str(sqrt(16)))
+print("  String: upper('hello') = " + upper("hello"))
+print("  Array: array_len([1,2,3]) = " + str(array_len([1, 2, 3])))
+print("  Map: map_len(map()) = " + str(map_len(map())))
+
+# Define local functions (in a real scenario, these would be in modules)
+fn square(x: int) -> int {
+    return x * x
+}
+
+fn cube(x: int) -> int {
+    return x * x * x
+}
+
+fn double(x: int) -> int {
+    return x * 2
+}
+
+print("")
+print("Local function definitions:")
+print("  square(5): " + str(square(5)))
+print("  cube(3): " + str(cube(3)))
+print("  double(7): " + str(double(7)))
+
+# Module system allows organizing code into reusable components
+print("")
+print("Module import syntax options:")
+print("  import module_name        # Import entire module")
+print("  from module import name   # Import specific items")
+print("  import module as alias    # Import with alias")
+
+# Example of how imports would work (syntax demonstration)
+# import math_utils
+# from string_utils import concat, split
+# import network as net
+
+print("")
+print("Note: External module loading is supported.")
+print("Place .astra files in the 'modules/' directory.")
+
+print("")
+print("=== Modules Demo Complete ===")
+

@@ -1,0 +1,52 @@
+# Astra Array Demo - Bounds-Checked Collections
+# This demonstrates memory-safe array operations
+
+print("=== Astra Array Demo ===")
+print("")
+
+# Create an array
+print("Creating array [1, 2, 3, 4, 5]")
+let arr = array(1, 2, 3, 4, 5)
+print("Length: " + array_len(arr))
+
+# Bounds-checked access
+print("")
+print("Bounds-checked access:")
+print("  array_get(arr, 0) = " + array_get(arr, 0))
+print("  array_get(arr, -1) = " + array_get(arr, -1))
+
+# Safe access with default
+print("")
+print("Safe access with default value:")
+print("  array_get_or(arr, 100, -1) = " + array_get_or(arr, 100, -1))
+
+# Array modification (immutable - returns new array)
+print("")
+print("Array modification (immutable style):")
+let arr2 = array_push(arr, 6)
+print("  After push(6): " + array_join(arr2, ", "))
+print("  Original unchanged: " + array_join(arr, ", "))
+
+# Slicing
+print("")
+print("Array slicing:")
+let slice = array_slice(arr, 1, 4)
+print("  slice(1, 4): " + array_join(slice, ", "))
+
+# Search operations
+print("")
+print("Search operations:")
+print("  contains(3) = " + array_contains(arr, 3))
+print("  contains(99) = " + array_contains(arr, 99))
+print("  find(3) = " + array_find(arr, 3))
+
+# Transformation
+print("")
+print("Array transformation:")
+let reversed = array_reverse(arr)
+print("  Reversed: " + array_join(reversed, ", "))
+
+print("")
+print("=== Memory Safety Guaranteed ===")
+print("All array operations are bounds-checked!")
+print("Out-of-bounds access throws IndexOutOfBoundsError")

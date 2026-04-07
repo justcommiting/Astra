@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#bg)"/>
+  <!-- Star/Astra symbol -->
+  <polygon points="64,20 72,48 100,48 78,64 86,92 64,76 42,92 50,64 28,48 56,48" fill="#ffffff"/>
+  <!-- Inner star -->
+  <polygon points="64,36 68,50 82,50 71,60 75,74 64,66 53,74 57,60 46,50 60,50" fill="url(#bg)"/>
+</svg>

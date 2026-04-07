@@ -1,0 +1,54 @@
+# Astra Async/Await Syntax Demo
+# Demonstrates the async/await syntax and semantics
+#
+# The async runtime now uses an event loop for task scheduling
+# and execution. While currently single-threaded, this provides
+# the foundation for future concurrent execution.
+
+print("=== Astra Async/Await Syntax Demo ===")
+print("")
+
+# The async keyword marks a function that can use await
+async fn fetch_data(name: string) -> string {
+    # In a full implementation with an async runtime, this would be non-blocking
+    # Currently executes synchronously
+    sleep_ms(100)
+    return "Data for " + name
+}
+
+# Async computation example
+async fn compute(n: int) -> int {
+    sleep_ms(50)
+    return n * n
+}
+
+print("Async function example:")
+print("  Running async function via event loop...")
+let result = fetch_data("user1")
+print("  Result: " + result)
+
+print("")
+print("Spawn keyword example:")
+print("  Tasks are scheduled on the event loop...")
+
+# The spawn keyword creates a concurrent task
+# Tasks are scheduled via the EventLoop
+let task1 = spawn compute(5)
+let task2 = spawn compute(7)
+let task3 = spawn compute(9)
+
+print("  task1 result: " + str(task1))
+print("  task2 result: " + str(task2))
+print("  task3 result: " + str(task3))
+
+print("")
+print("Async runtime features:")
+print("  - Event loop for task scheduling")
+print("  - Future/Promise pattern for async results")
+print("  - Timer support via async_sleep")
+print("  - Task state tracking (pending, running, completed)")
+
+print("")
+print("=== Async/Await Demo Complete ===")
+
+

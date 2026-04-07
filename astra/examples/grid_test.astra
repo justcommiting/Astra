@@ -1,0 +1,15 @@
+// Simple grid test
+print("=== Grid Test ===")
+
+let grid = grid_new(5, 3, 0)
+
+print("Grid created")
+print("Width: " + to_string(grid_width(grid)))
+print("Height: " + to_string(grid_height(grid)))
+
+// Try setting and getting a value
+grid_set(grid, 2, 1, 42)
+let val = grid_get(grid, 2, 1)
+print("Value at (2,1): " + to_string(val))
+
+print("Done!")

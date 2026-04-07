@@ -1,0 +1,36 @@
+# Build directories
+build/
+cmake-build-*/
+_codeql_build_dir/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Compiled binaries
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# Generated files
+compile_commands.json
+.cache/
+
+# macOS
+.DS_Store
+
+# Test artifacts
+/tmp/
+
+# CodeQL
+_codeql_detected_source_root
+
+# VS Code extension build artifacts
+vscode-extension/node_modules/
+vscode-extension/out/
+vscode-extension/*.vsix

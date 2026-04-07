@@ -1,0 +1,213 @@
+{
+  "name": "astra-language",
+  "displayName": "Astra Language",
+  "description": "Language support for Astra - A memory-safe programming language with Python-like readability and Rust-level safety",
+  "version": "0.1.0",
+  "publisher": "astra-lang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/justcommiting/Astra"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "astra",
+    "memory-safe",
+    "programming language",
+    "syntax highlighting"
+  ],
+  "icon": "images/astra-icon.png",
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "astra",
+        "aliases": [
+          "Astra",
+          "astra"
+        ],
+        "extensions": [
+          ".astra"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "astra",
+        "scopeName": "source.astra",
+        "path": "./syntaxes/astra.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "astra",
+        "path": "./snippets/astra.json"
+      }
+    ],
+    "configuration": {
+      "title": "Astra",
+      "properties": {
+        "astra.compilerPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Astra compiler executable"
+        },
+        "astra.enableLinting": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable Astra linting"
+        },
+        "astra.modulesPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Astra modules directory"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "astra.run",
+        "title": "Run Astra File",
+        "category": "Astra"
+      },
+      {
+        "command": "astra.build",
+        "title": "Build Astra Project",
+        "category": "Astra"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "resourceLangId == astra",
+          "command": "astra.run",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "astra.run",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "resourceLangId == astra"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "astra",
+        "required": [
+          "task"
+        ],
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "The Astra task to run (run, build, test)"
+          },
+          "file": {
+            "type": "string",
+            "description": "The Astra file to process"
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "astra",
+        "owner": "astra",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.+):(\\d+):(\\d+):\\s+(error|warning):\\s+(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "astra",
+        "label": "Astra Debug",
+        "languages": [
+          "astra"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Path to the Astra file to debug",
+                "default": "${file}"
+              },
+              "args": {
+                "type": "array",
+                "description": "Command line arguments",
+                "default": []
+              },
+              "cwd": {
+                "type": "string",
+                "description": "Working directory",
+                "default": "${workspaceFolder}"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Automatically stop after launch",
+                "default": false
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "astra",
+            "request": "launch",
+            "name": "Run Astra Program",
+            "program": "${file}",
+            "cwd": "${workspaceFolder}"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Astra: Launch Program",
+            "description": "Launch an Astra program",
+            "body": {
+              "type": "astra",
+              "request": "launch",
+              "name": "Run Astra Program",
+              "program": "^\"${1:${file}}\"",
+              "cwd": "^\"${2:${workspaceFolder}}\""
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}

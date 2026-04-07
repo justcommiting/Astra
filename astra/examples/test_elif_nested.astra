@@ -1,0 +1,24 @@
+# Test elif in nested if inside while
+
+fn test() {
+    var i = 0
+    while i < 3 {
+        let cell = 1
+        let neighbors = i * 2
+
+        if cell == 1 {
+            if neighbors < 2 {
+                print("under")
+            } elif neighbors > 3 {
+                print("over")
+            } else {
+                print("just right")
+            }
+        } else {
+            print("dead")
+        }
+        i = i + 1
+    }
+}
+
+test()

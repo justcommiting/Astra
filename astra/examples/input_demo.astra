@@ -1,0 +1,29 @@
+# Input Demo: Demonstrating terminal input in Astra
+# This example shows how users can enter multiple fields (first name, last name)
+# and have them printed back in the terminal.
+
+print("=== Astra Input Demo ===")
+print("")
+
+# Get user's first name using mutable variable
+var first_name = input("Enter your first name: ")
+print("You entered first name: " + first_name)
+
+# Get user's last name using mutable variable
+var last_name = input("Enter your last name: ")
+print("You entered last name: " + last_name)
+
+# Print the full name
+print("")
+print("Hello, " + first_name + " " + last_name + "!")
+
+# Demonstrate that the input can be used in expressions
+var full_name = first_name + " " + last_name
+print("Your full name is: " + full_name)
+
+# Show that you can get numeric input and convert it
+print("")
+var age_str = input("Enter your age: ")
+# Note: to_int converts string to integer
+var age = to_int(age_str)
+print("Next year you will be " + str(age + 1) + " years old!")

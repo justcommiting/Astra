@@ -1,0 +1,71 @@
+// async_http_example.astra - Async HTTP client demonstration
+//
+// Usage:
+//   ./astra examples/async_http_example.astra
+//
+// This example shows:
+// - Basic GET requests
+// - POST with JSON body
+// - Custom headers
+// - Concurrent requests with async_all
+
+// Simple GET request
+print("=== Simple GET Request ===")
+let get_response = await http_get("https://httpbin.org/get")
+print("Status: " + to_string(get_response.status))
+print("Body: " + get_response.body)
+
+// GET with custom headers
+print("\n=== GET with Headers ===")
+let headers = {
+    "Accept": "application/json",
+    "User-Agent": "Astra/1.0"
+}
+let headed_response = await http_get("https://httpbin.org/headers", headers)
+print("Status: " + to_string(headed_response.status))
+
+// POST with JSON body
+print("\n=== POST Request ===")
+let json_body = "{\"message\": \"Hello from Astra!\", \"timestamp\": 12345}"
+let post_headers = {"Content-Type": "application/json"}
+let post_response = await http_post("https://httpbin.org/post", json_body, post_headers)
+print("Status: " + to_string(post_response.status))
+print("Response: " + post_response.body)
+
+// PUT request
+print("\n=== PUT Request ===")
+let put_body = "{\"updated\": true}"
+let put_response = await http_put("https://httpbin.org/put", put_body, post_headers)
+print("Status: " + to_string(put_response.status))
+
+// DELETE request
+print("\n=== DELETE Request ===")
+let delete_response = await http_delete("https://httpbin.org/delete", headers)
+print("Status: " + to_string(delete_response.status))
+
+// Error handling example
+print("\n=== Error Handling ===")
+let error_response = await http_get("https://invalid.domain.that.does.not.exist")
+if error_response.status == -1 {
+    print("Request failed as expected: " + error_response.error)
+} else {
+    print("Unexpected success: " + to_string(error_response.status))
+}
+
+// Concurrent requests pattern
+// Note: In a real async implementation, these would run in parallel
+print("\n=== Sequential Requests (async in Astra) ===")
+let urls = [
+    "https://httpbin.org/status/200",
+    "https://httpbin.org/status/201",
+    "https://httpbin.org/status/204"
+]
+
+var i = 0
+while i < len(urls) {
+    let resp = await http_get(urls[i])
+    print("URL " + to_string(i) + " status: " + to_string(resp.status))
+    i = i + 1
+}
+
+print("\n=== Demo Complete ===")

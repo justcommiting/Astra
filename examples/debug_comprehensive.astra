@@ -1,0 +1,39 @@
+# Comprehensive debug demonstration
+
+# Function definitions
+fn add(a: int, b: int) -> int {
+    return a + b
+}
+
+fn multiply(a: int, b: int) -> int {
+    return a * b
+}
+
+# Variable declarations
+let x = 10
+var y = 20
+
+# Variable assignment
+y = y + 5
+
+# Function calls
+let sum = add(x, y)
+let product = multiply(x, y)
+
+# Control flow
+if sum > 20 {
+    print("Sum is greater than 20: " + str(sum))
+} else {
+    print("Sum is not greater than 20")
+}
+
+# Loop
+var i = 0
+while i < 3 {
+    print("Loop iteration: " + str(i))
+    i = i + 1
+}
+
+# Nested function calls
+let nested = add(multiply(2, 3), 4)
+print("Nested result: " + str(nested))

@@ -1,0 +1,145 @@
+// loops_example.astra - Demonstrating loop ergonomics in Astra
+//
+// Usage: ./astra run examples/loops_example.astra
+
+print("=== Basic For Loops ===")
+
+// Traditional range() function
+print("range(0, 5):")
+for i in range(0, 5) {
+    print("  i = " + to_string(i))
+}
+
+// New range literal syntax (shorthand)
+print("\n0..5 (range literal):")
+for i in 0..5 {
+    print("  i = " + to_string(i))
+}
+
+print("\n=== Range with Step ===")
+
+// Positive step
+print("range(0, 10, 2):")
+for i in range(0, 10, 2) {
+    print("  i = " + to_string(i))
+}
+
+// Negative step (reverse iteration)
+print("\nrange(5, 0, -1):")
+for i in range(5, 0, -1) {
+    print("  i = " + to_string(i))
+}
+
+print("\n=== Using Range Literals in Expressions ===")
+
+// Range literal can be stored in a variable
+let nums = 0..5
+print("nums = 0..5 stored in variable:")
+for n in nums {
+    print("  n = " + to_string(n))
+}
+
+// Range literal with arithmetic
+print("\nUsing range in expression (0..3):")
+var sum = 0
+for i in 0..3 {
+    sum = sum + i
+}
+print("  Sum of 0..3 = " + to_string(sum))
+
+print("\n=== Nested Loops ===")
+
+// Multiplication table using range literals
+print("Multiplication table (1..4 x 1..4):")
+for i in 1..4 {
+    var row = ""
+    for j in 1..4 {
+        let product = to_string(i * j)
+        if len(row) > 0 {
+            row = row + "\t"
+        }
+        row = row + product
+    }
+    print("  " + row)
+}
+
+print("\n=== While Loops ===")
+
+// Traditional while loop
+var count = 0
+while count < 5 {
+    print("  count = " + to_string(count))
+    count = count + 1
+}
+
+print("\n=== Break and Continue ===")
+
+// Using break
+print("Loop with break at 3:")
+for i in 0..10 {
+    if i == 3 {
+        break
+    }
+    print("  i = " + to_string(i))
+}
+
+// Using continue
+print("\nLoop with continue (skip 3):")
+for i in 0..5 {
+    if i == 3 {
+        continue
+    }
+    print("  i = " + to_string(i))
+}
+
+print("\n=== Looping Over Arrays ===")
+
+// Iterating over array elements
+let fruits = ["apple", "banana", "cherry"]
+print("Fruits:")
+for fruit in fruits {
+    print("  - " + fruit)
+}
+
+// Using index with range
+print("\nFruits with index:")
+for i in 0..len(fruits) {
+    print("  [" + to_string(i) + "] " + fruits[i])
+}
+
+print("\n=== Complete Example: Factorial ===")
+
+fn factorial(n: int) -> int {
+    var result = 1
+    for i in 1..(n + 1) {
+        result = result * i
+    }
+    return result
+}
+
+print("factorial(5) = " + to_string(factorial(5)))
+print("factorial(10) = " + to_string(factorial(10)))
+
+print("\n=== Complete Example: Fibonacci ===")
+
+fn fibonacci(n: int) -> int {
+    if n <= 0 { return 0 }
+    if n == 1 { return 1 }
+
+    var a = 0
+    var b = 1
+
+    for i in 1..n {
+        var temp = a + b
+        a = b
+        b = temp
+    }
+    return b
+}
+
+print("First 10 Fibonacci numbers:")
+for i in 0..10 {
+    print("  fib(" + to_string(i) + ") = " + to_string(fibonacci(i)))
+}
+
+print("\nDone!")

@@ -1,0 +1,385 @@
+{
+  "Function Definition": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:name}(${2:params}) -> ${3:int} {",
+      "\t${4:// function body}",
+      "\treturn ${5:0}",
+      "}"
+    ],
+    "description": "Define a new function"
+  },
+  "Void Function": {
+    "prefix": "fnv",
+    "body": [
+      "fn ${1:name}(${2:params}) {",
+      "\t${3:// function body}",
+      "}"
+    ],
+    "description": "Define a function without return value"
+  },
+  "Async Function": {
+    "prefix": "async",
+    "body": [
+      "async fn ${1:name}(${2:params}) -> ${3:int} {",
+      "\t${4:// async function body}",
+      "\treturn ${5:0}",
+      "}"
+    ],
+    "description": "Define an async function"
+  },
+  "Let Binding": {
+    "prefix": "let",
+    "body": [
+      "let ${1:name} = ${2:value}"
+    ],
+    "description": "Create an immutable variable binding"
+  },
+  "Var Binding": {
+    "prefix": "var",
+    "body": [
+      "var ${1:name} = ${2:value}"
+    ],
+    "description": "Create a mutable variable binding"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2:// then}",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "If-Else Statement": {
+    "prefix": "ife",
+    "body": [
+      "if ${1:condition} {",
+      "\t${2:// then}",
+      "} else {",
+      "\t${3:// else}",
+      "}"
+    ],
+    "description": "If-else statement"
+  },
+  "If-Elif-Else Statement": {
+    "prefix": "ifee",
+    "body": [
+      "if ${1:condition1} {",
+      "\t${2:// first}",
+      "} elif ${3:condition2} {",
+      "\t${4:// second}",
+      "} else {",
+      "\t${5:// else}",
+      "}"
+    ],
+    "description": "If-elif-else statement"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition} {",
+      "\t${2:// loop body}",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "For Loop with Range": {
+    "prefix": "for",
+    "body": [
+      "for ${1:i} in range(${2:10}) {",
+      "\t${3:// loop body}",
+      "}"
+    ],
+    "description": "For loop with range"
+  },
+  "For Loop Range Start-End": {
+    "prefix": "forr",
+    "body": [
+      "for ${1:i} in range(${2:start}, ${3:end}) {",
+      "\t${4:// loop body}",
+      "}"
+    ],
+    "description": "For loop with start-end range"
+  },
+  "For Loop Range with Step": {
+    "prefix": "forrs",
+    "body": [
+      "for ${1:i} in range(${2:start}, ${3:end}, ${4:step}) {",
+      "\t${5:// loop body}",
+      "}"
+    ],
+    "description": "For loop with range and step"
+  },
+  "For-In Collection": {
+    "prefix": "forin",
+    "body": [
+      "for ${1:item} in ${2:collection} {",
+      "\t${3:// loop body}",
+      "}"
+    ],
+    "description": "For loop over a collection"
+  },
+  "Match Expression": {
+    "prefix": "match",
+    "body": [
+      "match ${1:value} {",
+      "\t${2:pattern1} => ${3:result1},",
+      "\t${4:pattern2} => ${5:result2},",
+      "\t_ => ${6:default}",
+      "}"
+    ],
+    "description": "Match expression"
+  },
+  "Match with Guard": {
+    "prefix": "matchg",
+    "body": [
+      "match ${1:value} {",
+      "\t${2:n} if ${3:n > 0} => ${4:\"positive\"},",
+      "\t${5:n} if ${6:n < 0} => ${7:\"negative\"},",
+      "\t_ => ${8:\"zero\"}",
+      "}"
+    ],
+    "description": "Match expression with guards"
+  },
+  "Struct Definition": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name} {",
+      "\t${2:field1}: ${3:type1}",
+      "\t${4:field2}: ${5:type2}",
+      "}"
+    ],
+    "description": "Define a struct"
+  },
+  "Class Definition": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name} {",
+      "\t${2:field}: ${3:type}",
+      "\t",
+      "\tfn ${4:method}(self) {",
+      "\t\t${5:// method body}",
+      "\t}",
+      "}"
+    ],
+    "description": "Define a class"
+  },
+  "Class with Inheritance": {
+    "prefix": "classi",
+    "body": [
+      "class ${1:Child} : ${2:Parent} {",
+      "\t${3:field}: ${4:type}",
+      "\t",
+      "\tfn ${5:method}(self) {",
+      "\t\t${6:// method body}",
+      "\t}",
+      "}"
+    ],
+    "description": "Define a class with inheritance"
+  },
+  "Trait Definition": {
+    "prefix": "trait",
+    "body": [
+      "trait ${1:Name} {",
+      "\tfn ${2:method}(self) -> ${3:type}",
+      "}"
+    ],
+    "description": "Define a trait"
+  },
+  "Trait Implementation": {
+    "prefix": "impl",
+    "body": [
+      "impl ${1:Trait} for ${2:Type} {",
+      "\tfn ${3:method}(self) -> ${4:type} {",
+      "\t\t${5:// implementation}",
+      "\t}",
+      "}"
+    ],
+    "description": "Implement a trait for a type"
+  },
+  "Region Block": {
+    "prefix": "region",
+    "body": [
+      "region {",
+      "\t${1:// region body - memory freed at end}",
+      "}"
+    ],
+    "description": "Region block for memory management"
+  },
+  "Import Module": {
+    "prefix": "import",
+    "body": [
+      "import ${1:module_name}"
+    ],
+    "description": "Import a module"
+  },
+  "Import with Alias": {
+    "prefix": "importas",
+    "body": [
+      "import ${1:module_name} as ${2:alias}"
+    ],
+    "description": "Import a module with alias"
+  },
+  "From Import": {
+    "prefix": "from",
+    "body": [
+      "from ${1:module} import ${2:item}"
+    ],
+    "description": "Import specific items from a module"
+  },
+  "Print": {
+    "prefix": "print",
+    "body": [
+      "print(${1:\"message\"})"
+    ],
+    "description": "Print a value"
+  },
+  "Array Creation": {
+    "prefix": "arr",
+    "body": [
+      "let ${1:arr} = array(${2:items})"
+    ],
+    "description": "Create an array"
+  },
+  "Array Literal": {
+    "prefix": "arrl",
+    "body": [
+      "let ${1:arr} = [${2:1, 2, 3}]"
+    ],
+    "description": "Create an array with literal syntax"
+  },
+  "Map Creation": {
+    "prefix": "map",
+    "body": [
+      "let ${1:m} = map_from(${2:\"key1\"}, ${3:\"value1\"})"
+    ],
+    "description": "Create a map with initial values"
+  },
+  "Map Literal": {
+    "prefix": "mapl",
+    "body": [
+      "let ${1:m} = {",
+      "\t\"${2:key1}\": ${3:value1},",
+      "\t\"${4:key2}\": ${5:value2}",
+      "}"
+    ],
+    "description": "Create a map with literal syntax"
+  },
+  "Channel Creation": {
+    "prefix": "chan",
+    "body": [
+      "let ${1:ch} = channel()"
+    ],
+    "description": "Create a channel for concurrency"
+  },
+  "Spawn Task": {
+    "prefix": "spawn",
+    "body": [
+      "let ${1:task} = spawn ${2:function_name}(${3:args})"
+    ],
+    "description": "Spawn a concurrent task"
+  },
+  "Await Expression": {
+    "prefix": "await",
+    "body": [
+      "let ${1:result} = await ${2:async_function}(${3:args})"
+    ],
+    "description": "Await an async result"
+  },
+  "Read File": {
+    "prefix": "readfile",
+    "body": [
+      "let ${1:content} = read_file(\"${2:filename}\")"
+    ],
+    "description": "Read file contents"
+  },
+  "Write File": {
+    "prefix": "writefile",
+    "body": [
+      "write_file(\"${1:filename}\", ${2:content})"
+    ],
+    "description": "Write content to a file"
+  },
+  "Main Function": {
+    "prefix": "main",
+    "body": [
+      "// ${1:Program description}",
+      "",
+      "fn main() {",
+      "\t${2:// main logic}",
+      "\tprint(\"Hello, Astra!\")",
+      "}"
+    ],
+    "description": "Main function template"
+  },
+  "Test Function": {
+    "prefix": "test",
+    "body": [
+      "fn test_${1:name}() {",
+      "\tlet ${2:result} = ${3:function_to_test}(${4:args})",
+      "\tif ${2:result} == ${5:expected} {",
+      "\t\tprint(\"Test passed: ${1:name}\")",
+      "\t} else {",
+      "\t\tprint(\"Test failed: ${1:name}\")",
+      "\t}",
+      "}"
+    ],
+    "description": "Test function template"
+  },
+  "Generic Function": {
+    "prefix": "fng",
+    "body": [
+      "fn ${1:name}<${2:T}>(${3:x}: ${2:T}) -> ${2:T} {",
+      "\treturn ${4:x}",
+      "}"
+    ],
+    "description": "Generic function with type parameter"
+  },
+  "FizzBuzz Pattern": {
+    "prefix": "fizzbuzz",
+    "body": [
+      "var n = 1",
+      "while n <= ${1:20} {",
+      "\tlet fizz = (n % 3) == 0",
+      "\tlet buzz = (n % 5) == 0",
+      "\t",
+      "\tif fizz and buzz {",
+      "\t\tprint(\"FizzBuzz\")",
+      "\t} elif fizz {",
+      "\t\tprint(\"Fizz\")",
+      "\t} elif buzz {",
+      "\t\tprint(\"Buzz\")",
+      "\t} else {",
+      "\t\tprint(n)",
+      "\t}",
+      "\tn = n + 1",
+      "}"
+    ],
+    "description": "FizzBuzz implementation"
+  },
+  "Factorial Function": {
+    "prefix": "factorial",
+    "body": [
+      "fn factorial(n: int) -> int {",
+      "\tif n <= 1 {",
+      "\t\treturn 1",
+      "\t}",
+      "\treturn n * factorial(n - 1)",
+      "}"
+    ],
+    "description": "Factorial function"
+  },
+  "Fibonacci Function": {
+    "prefix": "fib",
+    "body": [
+      "fn fib(n: int) -> int {",
+      "\tif n < 2 {",
+      "\t\treturn n",
+      "\t}",
+      "\treturn fib(n - 1) + fib(n - 2)",
+      "}"
+    ],
+    "description": "Fibonacci function"
+  }
+}

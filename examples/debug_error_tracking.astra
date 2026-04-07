@@ -1,0 +1,26 @@
+# Example showing how debug output helps track down issues
+
+fn calculate_average(numbers: array) -> float {
+    let sum = 0
+    var count = 0
+    
+    for n in numbers {
+        sum = sum + n
+        count = count + 1
+    }
+    
+    if count > 0 {
+        return float(sum) / float(count)
+    }
+    return 0.0
+}
+
+# This would fail without proper checking
+let data = array(10, 20, 30, 40, 50)
+let avg = calculate_average(data)
+print("Average: " + str(avg))
+
+# Edge case: empty array
+let empty = array()
+let empty_avg = calculate_average(empty)
+print("Empty average: " + str(empty_avg))

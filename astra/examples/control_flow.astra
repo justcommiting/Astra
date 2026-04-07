@@ -1,0 +1,79 @@
+# Control flow demo - if/else/elif with curly braces
+# Demonstrates conditionals and logical operators
+
+print("Control Flow Demo")
+print("=================")
+
+# Simple if/else
+let score = 85
+
+print("Score: " + score)
+
+if score >= 90 {
+    print("Grade: A")
+} elif score >= 80 {
+    print("Grade: B")
+} elif score >= 70 {
+    print("Grade: C")
+} elif score >= 60 {
+    print("Grade: D")
+} else {
+    print("Grade: F")
+}
+
+print("")
+
+# Logical operators
+let age = 25
+let hasLicense = true
+
+print("Age: " + age)
+print("Has license: " + hasLicense)
+
+if age >= 18 and hasLicense {
+    print("Can drive!")
+} else {
+    print("Cannot drive")
+}
+
+# Nested if statements
+print("")
+print("Nested conditionals:")
+
+let x = 10
+let y = 20
+
+if x > 0 {
+    print("  x is positive")
+    if y > x {
+        print("  y is greater than x")
+    } else {
+        print("  y is not greater than x")
+    }
+} else {
+    print("  x is not positive")
+}
+
+# FizzBuzz demo
+print("")
+print("FizzBuzz (1-20):")
+
+var n = 1
+while n <= 20 {
+    let fizz = (n % 3) == 0
+    let buzz = (n % 5) == 0
+    
+    if fizz and buzz {
+        print(n + ": FizzBuzz")
+    } elif fizz {
+        print(n + ": Fizz")
+    } elif buzz {
+        print(n + ": Buzz")
+    } else {
+        print(n + ":")
+    }
+    n = n + 1
+}
+
+print("")
+print("Done!")
